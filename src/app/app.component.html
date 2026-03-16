@@ -1,1 +1,17 @@
-<app-chat></app-chat>
+<nav class="navbar navbar-dark bg-dark px-4 mb-4">
+  <span class="navbar-brand mb-0 h1"><i class="bi bi-robot me-2"></i>AI Agent MCP Portal</span>
+</nav>
+
+<div class="container">
+  <app-mcp-dashboard></app-mcp-dashboard>
+
+  <hr class="my-4 opacity-25">
+
+  @if ((mcpService.status$ | async)?.connected) {
+     <div class="text-center py-5">
+        <i class="bi bi-chat-quote fs-1 text-muted opacity-25"></i>
+        <h4 class="mt-3">Ready to Chat</h4>
+        <p class="text-muted">Tools detected: {{ (mcpService.tools$ | async)?.length }}</p>
+     </div>
+  }
+</div>
